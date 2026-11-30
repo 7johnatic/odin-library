@@ -11,37 +11,46 @@ function Book(title, author, pages, haveRead) {
     this.author = author;
     this.pages = pages;
     this.haveRead = haveRead;
-    this.info = function () {
-        return `${this.title} by ${this.author}, ${pages} pages`
-    }
     this.id = crypto.randomUUID();
 }
 
-function addBookToLibrary(title, author, pages, haveRead) {
-    const book = new Book(title, author, pages, haveRead);
-    myLibrary.push(book);
+Book.prototype.info = function() {
+    return `${this.title} by ${this.author}, ${pages} pages`;
 }
 
-function removeBookFromLibrary(book_id) {
-    const selectedBook = myLibrary.find(book => book.id === book_id);
-    myLibrary.forEach(book => {
-        if (book.id === book_id) {
-            delete book.id;
-        }
-    })
+Book.prototype.toggleFinished = function() {
+    const bookCard = document.querySelector(`[data-id="${this.book_id}"]`);
+    const haveRead = bookCard.querySelector(".haveRead");
+
+    if (this.haveRead === true) {
+        this.haveRead = false;
+        haveRead.textContent = "No";
+    } else {
+        this.haveRead = true;
+        haveRead.textContent = "Yes";
+    }
 }
 
-//addBookToLibrary("Babel", "R.F. Kuang", 544, false);
-//addBookToLibrary("The Immortal Life of Henrietta Lacks", "Rebecca Skloot", 369, true);
-//addBookToLibrary("Harry Potter and the Goblet of Fire", "J.K. Rowling", 734, true);
+function removeBookFromLibrary(book, book_id) {
+    let index = myLibrary.indexOf(book); // remove from library
+    if (index !== -1) {
+        myLibrary.splice(index, 1);
+    }
 
-function createBookCard(book_id, title, author, pages, haveRead) {
+    // and also remove card element from front-end
+    
+    const bookCard = document.querySelector(`[data-id="${book_id}"]`);
+    bookCard.remove();
+}
+
+function createBookCard(book, book_id, title, author, pages, haveRead) {
     const card = document.createElement("div");
     const cardTitle = document.createElement("h2");
     const cardAuthor = document.createElement("p");
     const cardPages = document.createElement("p");
     const cardHaveRead = document.createElement("p");
     const removeCardButton = document.createElement("button");
+    const toggleFinishedButton = document.createElement("button");
 
     card.className = "card";
     card.dataset.id = book_id;
@@ -50,13 +59,22 @@ function createBookCard(book_id, title, author, pages, haveRead) {
     cardPages.className = "pages";
     cardHaveRead.className = "haveRead";
     removeCardButton.className = "remove-card-button";
+    toggleFinishedButton.className = "toggle-finished-button";
 
     cardTitle.textContent = title;
     cardAuthor.textContent = `Author: ${author}`;
     cardPages.textContent = `Pages: ${pages}`;
-    cardHaveRead.textContent = haveRead == true ? 'Finished: Yes' : 'Finished: No';
+    cardHaveRead.textContent = haveRead === true ? 'Finished: Yes' : 'Finished: No';
+    removeCardButton.textContent = "Remove";
+    toggleFinishedButton.textContent = "Toggle Finished Status";
 
-    card.append(cardTitle, cardAuthor, cardPages, cardHaveRead);
+    removeCardButton.addEventListener("click", () => {
+        removeBookFromLibrary(book, book_id);
+    });
+
+    toggleFinishedButton.addEventListener("click", book.toggleFinished);
+
+    card.append(cardTitle, cardAuthor, cardPages, cardHaveRead, removeCardButton, toggleFinishedButton);
     container.append(card);
 }
 
@@ -84,7 +102,9 @@ function createBookFromModal(event) {
 
     const book = new Book(data.title, data.author, data.pages, haveRead);
     const book_id = book.id;
-    createBookCard(book_id, data.title, data.author, data.pages, haveRead);
+
+    myLibrary.push(book);
+    createBookCard(book, book_id, data.title, data.author, data.pages, haveRead);
 
     newBookDialog.close();
     newBookForm.reset();
