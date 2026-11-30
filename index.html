@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>css grid</title>
+    <link href="./styles.css" rel="stylesheet">
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="books-container">
+
+            <div class="card" data-id="">
+                <h2>Babel</h2>
+                <p>Author: R.F. Kuang</p>
+                <p>Pages: 544</p>
+                <p>Finished: No</p>
+                <button class="remove-card-button">Remove</button>
+            </div>
+        </div>
+        <button class="new-book-button">New Book</button>
+
+        
+
+        <dialog id="new-book-dialog">
+            <form action="submit">
+                <h2>Create a new book</h2>
+                <button class="close-dialog">X</button>
+            
+                <div class="input-fields">
+                    <label for="title">Title (required):</label>
+                    <input type="text" id="title" name="title" required>
+            
+                    <label for="author">Author:</label>
+                    <input type="text" id="author" name="author">
+            
+                    <label for="pages">Number of Pages:</label>
+                    <input type="text" id="pages" name="pages">
+            
+                    <label for="finished">Finished?</label>
+                    <input type="checkbox" id="finished" name="finished">
+                </div>
+            
+                <button class="create-book-button">Create Book</button>
+            </form>
+
+        </dialog>
+
+
+    </div>
+
+   
+</body>
+
+</html>
