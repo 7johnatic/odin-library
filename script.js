@@ -19,15 +19,17 @@ Book.prototype.info = function() {
 }
 
 Book.prototype.toggleFinished = function() {
-    const bookCard = document.querySelector(`[data-id="${this.book_id}"]`);
+    console.log(this)
+    const bookCard = document.querySelector(`[data-id="${this.id}"]`);
+    console.log(bookCard===null);
     const haveRead = bookCard.querySelector(".haveRead");
 
     if (this.haveRead === true) {
         this.haveRead = false;
-        haveRead.textContent = "No";
+        haveRead.textContent = "Finished: No";
     } else {
         this.haveRead = true;
-        haveRead.textContent = "Yes";
+        haveRead.textContent = "Finished: Yes";
     }
 }
 
@@ -72,7 +74,9 @@ function createBookCard(book, book_id, title, author, pages, haveRead) {
         removeBookFromLibrary(book, book_id);
     });
 
-    toggleFinishedButton.addEventListener("click", book.toggleFinished);
+    toggleFinishedButton.addEventListener("click", () => {
+        book.toggleFinished();
+    });
 
     card.append(cardTitle, cardAuthor, cardPages, cardHaveRead, removeCardButton, toggleFinishedButton);
     container.append(card);
